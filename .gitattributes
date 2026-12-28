@@ -1,0 +1,13 @@
+*.md text eol=lf
+*.py text eol=lf
+*.spec text eol=lf
+*.txt text eol=lf
+*.toml text eol=lf
+*.desktop text eol=lf
+*.policy text eol=lf
+*.rules text eol=lf
+*.sh text eol=lf
+packaging/mxmouse-apply-logid text eol=lf
+packaging/mxmouse-logid-resume text eol=lf
+packaging/postinst text eol=lf
+packaging/postrm text eol=lf

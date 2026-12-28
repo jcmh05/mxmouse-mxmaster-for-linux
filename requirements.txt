@@ -1,3 +1,2 @@
-PyQt5
-evdev
-PyInstaller
+PySide6-Essentials>=6.5
+hidapi>=0.14; sys_platform == "win32"

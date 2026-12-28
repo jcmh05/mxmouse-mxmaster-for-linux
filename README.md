@@ -1,201 +1,136 @@
 # MXMouse
 
-MXMouse is a Python-based application designed to emulate the functionality of the official LogiOps software for Logitech MX Master 3 and 3S mice. It offers a simple and intuitive graphical interface, allowing users to customize their mouse buttons and gestures with ease.
+Lightweight, open-source alternative to Logi Options+ for Logitech MX Master mice, on **Windows and Linux**. No account, no cloud.
 
-![UI](dist/ui.png)
+![Button mapping on the MX Master 4](docs/buttons.png)
 
-## Table of Contents
+## Table of contents
 
-- [Introduction](#introduction)
+- [Supported mice](#supported-mice)
+- [Features](#features)
+- [Screenshots](#screenshots)
 - [Installation](#installation)
-- [How It Works](#how-it-works)
-- [Compiling](#compiling)
+  - [Windows](#windows)
+  - [Linux](#linux)
+- [Usage](#usage)
+- [Building from source](#building-from-source)
+- [Credits](#credits)
 - [License](#license)
 
-## Introduction
+## Supported mice
 
-MXMouse aims to provide a seamless experience for Logitech MX Master 3 and 3S mouse users by replicating the capabilities of LogiOps. With its user-friendly graphical interface, MXMouse allows you to:
+| Mouse | Status |
+| --- | --- |
+| MX Master 4 | Tested over Bluetooth on Windows 11 |
+| MX Master 3 / 3S | Supported, tested only with a simulated mouse |
 
-- **Customize Button Actions:** Assign predefined actions or custom commands to your mouse buttons.
-- **Configure Gestures:** Set up gestures for enhanced productivity and navigation.
-- **Adjust Scroll Settings:** Modify scroll sensitivity and invert scroll directions to suit your preferences.
+Bluetooth, Logi Bolt and Unifying connections are supported. The receivers have not been tested on real hardware yet, so [reports](https://github.com/jcmh05/mxmouse-mxmaster-for-linux/issues) are welcome.
 
-Whether you're a developer, designer, or everyday user, MXMouse offers the flexibility to tailor your mouse functionality to your specific needs.
+## Features
+
+- Remap every button: shortcuts, media, windows, custom keys, commands, apps, files and websites.
+- On-screen actions ring with 3 to 8 actions.
+- Gesture button with a click and four directions.
+- Thumb wheel for horizontal scroll, volume, zoom or browser tabs.
+- Pointer speed, SmartShift and natural scrolling.
+- Haptic feedback settings for the MX Master 4.
+- Easy-Switch and battery level.
+- English, Spanish, French, German, Italian and Portuguese.
+
+## Screenshots
+
+| Actions ring | Haptic feedback |
+| --- | --- |
+| ![Actions ring](docs/ring.png) | ![Haptic feedback](docs/haptics.png) |
+
+**MX Master 3 / 3S**
+
+![MX Master 3](docs/mx-master-3.png)
 
 ## Installation
 
-### 1. Install via .deb Package
+Download the latest version from [Releases](https://github.com/jcmh05/mxmouse-mxmaster-for-linux/releases).
 
-Download the latest MXMouse Debian package from the **dist** folder below:
+Only one program can control the mouse. Close Logi Options+ (or `logid` / Solaar on Linux) before using MXMouse.
 
-- [mxmouse.deb](dist/mxmouse.deb)
+### Windows
 
-Once downloaded, open a terminal in the folder where the package is located and run:
+1. Download `MXMouse-Setup-<version>.exe` and run it. Administrator rights are not needed.
+2. The files are not signed, so SmartScreen may show a warning. Choose **More info → Run anyway**.
+3. Open MXMouse from the Start menu.
 
-```bash
-sudo apt install ./mxmouse.deb
-```
+To update, run the new installer. To remove it, use **Settings → Apps**. `mxmouse.exe` is a portable version that needs no installation.
 
-### 2. Use the Standalone Executable
+### Linux
 
-If you prefer, you can also use the standalone executable:
-- [mxmouse](dist/mxmouse)
-Run it from a terminal:
-```bash
-./mxmouse
-```
-
-## How It Works
-
-MXMouse's functionality is primarily driven by the `backend.py` file, which handles input event capturing and action execution. Here's an overview of its core components:
-
-### 1. Action Execution
-
-The `ActionExecutor` class is responsible for executing actions based on user configurations. It supports:
-
-- **Predefined Actions:** Such as copying, pasting, adjusting volume, scrolling, and navigating forward/backward.
-- **Custom Commands:** Users can define their own shell commands to be executed on specific mouse events.
-
-```python
-class ActionExecutor:
-    def execute(self, action):
-        if isinstance(action, dict):
-            return
-        elif action.startswith("Command:"):
-            command = action.split("Command:")[1].strip()
-            subprocess.Popen(command, shell=True)
-        else:
-            predefined_actions = {
-                "Copy": "xdotool key ctrl+c",
-                "Paste": "xdotool key ctrl+v",
-                "Volume Up": "xdotool key XF86AudioRaiseVolume",
-                "Volume Down": "xdotool key XF86AudioLowerVolume",
-                "Mute": "xdotool key XF86AudioMute",
-                "Undo": "xdotool key ctrl+z",
-                "Redo": "xdotool key ctrl+shift+z",
-                "Scroll Up": "xdotool click 4",
-                "Scroll Down": "xdotool click 5",
-                "Scroll Left": "xdotool click 6",
-                "Scroll Right": "xdotool click 7",
-                "Left Click": "xdotool click 1",
-                "Right Click": "xdotool click 3",
-                "Forward": "xdotool key XF86Forward",
-                "Back": "xdotool key XF86Back",
-                "Open Terminal": "gnome-terminal",
-                "Show Desktop": "xdotool key super+d",
-                "Close Window": "xdotool key ctrl+w",
-            }
-            cmd = predefined_actions.get(action)
-            if cmd:
-                subprocess.Popen(cmd, shell=True)
-            else:
-                print(f"Acción predefinida desconocida: {action}")
-```
-### 2. Event Listening
-
-The `MouseEventListener` class captures mouse events using the `evdev` library. It monitors button presses, releases, and gestures to trigger corresponding actions.
-
-- **Button Mapping:** Associates mouse buttons with specific actions or disables default behaviors when custom actions are assigned.
-- **Gesture Detection:** Recognizes directional gestures (up, down, left, right) when certain buttons are pressed and performs the configured actions.
-
-```python
-class MouseEventListener(threading.Thread):
-    def __init__(self, config_manager, action_executor):
-        super().__init__()
-        self.config_manager = config_manager
-        self.action_executor = action_executor
-        self.running = True
-
-        self.device = self.find_mouse_device()
-        self.xinput_id = self.find_xinput_id("MX Master 3S")
-        self.master_pointer_id = self.find_master_pointer_id()
-
-        self.button1_pressed = False
-        self.button1_gesture_detected = False
-        self.button1_movement = {'x': 0, 'y': 0}
-        self.gesture_threshold = 50
-        self.cursor_position = (0, 0)
-
-        self.original_button_map = self.get_xinput_button_map()
-        if self.xinput_id and self.original_button_map:
-            self.adjust_xinput_mappings()
-
-    def run(self):
-        for event in self.device.read_loop():
-            if not self.running:
-                break
-
-            if event.type == ecodes.EV_KEY:
-                key_event = categorize(event)
-                button = self.map_code_to_button(key_event.scancode)
-                if button == "Button 1":
-                    if key_event.keystate == key_event.key_down:
-                        self.handle_button1_press()
-                    elif key_event.keystate == key_event.key_up:
-                        self.handle_button1_release()
-                elif button and button != "Button 5":
-                    if key_event.keystate == key_event.key_down:
-                        action = self.config_manager.get_action(button)
-                        if action:
-                            self.action_executor.execute(action)
-            elif event.type == ecodes.EV_REL:
-                if event.code == ecodes.REL_HWHEEL:
-                    self.handle_hwheel(event.value)
-                elif event.code == ecodes.REL_HWHEEL_HI_RES:
-                    self.handle_hwheel_hi_res(event.value)
-                elif event.code in [ecodes.REL_X, ecodes.REL_Y]:
-                    self.handle_mouse_move(event)
-```
-### 3. Customization and Extensibility
-MXMouse is designed to be adaptable:
-
-- **Configuration Manager:** Manages user-defined settings and actions, allowing for persistent customization across sessions.
-- **Input Mapping:** By modifying the `BUTTON_XINPUT_MAP` and related input handling logic, MXMouse can be adapted to work with various mice or input devices beyond the Logitech MX Master series.
-```python
-BUTTON_XINPUT_MAP = {
-    "Button 1": 1,
-    "Button 2": 8,
-    "Button 3": 9,
-    "Button 4": 4,
-    "Button 5": 5,
-    "ScrollLeft": 6,
-    "ScrollRight": 7,
-}
-```
-### 4. User Interface
-
-The `gui.py` file provides a graphical interface using PyQt5, enabling users to:
-
-- **Select and assign actions** to mouse buttons.
-- **Enable and configure gestures** with both predefined actions and custom commands.
-- **Adjust scroll settings**, including sensitivity and direction inversion.
-- **Save and load configurations** to ensure persistent settings across sessions.
-
-The UI consists of:
-
-- **A main panel** displaying a graphical representation of the mouse.
-- **A sidebar** for selecting buttons and assigning actions.
-- **A gesture section** for configuring directional gestures when holding a specific button.
-- **Scroll and sensitivity controls** for fine-tuning the mouse experience.
-
-### 5. Compiling
-
-To create a standalone executable, you can use PyInstaller:
+**Debian, Ubuntu and derivatives**
 
 ```bash
-pyinstaller --name mxmouse --onefile --windowed --add-data "assets/*:assets" src/main.py
+sudo apt install ./mxmouse_*_all.deb
 ```
-### Explanation:
 
-- `--name mxmouse`: Sets the executable name.
-- `--onefile`: Packages everything into a single file.
-- `--windowed`: Runs the program without opening a terminal.
-- `--add-data "actions.json:."`: Includes `actions.json` in the compiled binary.
-- `--add-data "assets/*:assets"`: Includes all asset files.
-- `src/main.py`: Specifies the main script to run.
+To remove it: `sudo apt remove mxmouse`
 
-Ensure that you have **PyInstaller** installed before running the command:
+**Fedora, Arch, openSUSE and others**
 
 ```bash
-pip install pyinstaller
+tar xzf mxmouse-*-linux.tar.gz
+cd mxmouse-*/
+sudo ./install.sh
 ```
+
+To remove it: `sudo ./install.sh --uninstall`
+
+If the mouse is not detected after installing, reconnect it or log in again so the new permissions apply.
+
+## Usage
+
+- Keep MXMouse running, it can stay in the tray. Turn on **Settings → Start with the system** to open it automatically.
+- Click a button on the picture of the mouse to change what it does.
+- On the MX Master 4 the haptic panel opens the actions ring. On the MX Master 3 / 3S, open **Actions ring** and choose **Use the gesture button**, or assign *Show actions ring* to any other button.
+- Your settings are stored in `~/.config/mxmouse/config.json` and work on both systems.
+
+## Building from source
+
+Requires Python 3.9 or later.
+
+```bash
+git clone --depth 1 https://github.com/jcmh05/mxmouse-mxmaster-for-linux.git
+cd mxmouse-mxmaster-for-linux
+python -m venv .venv
+```
+
+Windows:
+
+```powershell
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python run_mxmouse.py
+```
+
+Linux:
+
+```bash
+.venv/bin/pip install -r requirements.txt
+sudo cp packaging/70-mxmouse.rules /etc/udev/rules.d/
+sudo modprobe uinput
+sudo udevadm control --reload-rules && sudo udevadm trigger
+.venv/bin/python run_mxmouse.py
+```
+
+To create the installers:
+
+| Output | Command |
+| --- | --- |
+| Windows installer and portable | `powershell -ExecutionPolicy Bypass -File scripts\build_windows.ps1` (the installer needs [Inno Setup 6](https://jrsoftware.org/isinfo.php)) |
+| Linux `.deb` and `.tar.gz` | `python scripts/build_source_deb.py` |
+
+## Credits
+
+- [Solaar](https://github.com/pwr-Solaar/Solaar) and [logiops](https://github.com/PixlOne/logiops), references for the HID++ protocol.
+- App icon based on [Material Symbols](https://github.com/google/material-design-icons) (Apache 2.0).
+
+MXMouse is not affiliated with or endorsed by Logitech.
+
+## License
+
+[MIT](LICENSE)

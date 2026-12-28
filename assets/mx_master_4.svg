@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 656 1024" width="656" height="1024">
+  <!-- Original illustration for MXMouse. Render with scripts/render_assets.ps1 -->
+  <defs>
+    <linearGradient id="body" x1="0" y1="0.1" x2="1" y2="0.9">
+      <stop offset="0" stop-color="#c9cbcd"/><stop offset="0.45" stop-color="#b4b6b9"/>
+      <stop offset="0.75" stop-color="#a3a5a9"/><stop offset="1" stop-color="#85878b"/>
+    </linearGradient>
+    <linearGradient id="deck" x1="0" y1="0" x2="0.75" y2="1">
+      <stop offset="0" stop-color="#e2e3e4"/><stop offset="0.35" stop-color="#cbcdcf"/><stop offset="1" stop-color="#b3b5b8"/>
+    </linearGradient>
+    <linearGradient id="deck2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d3d4d6"/><stop offset="0.6" stop-color="#bcbec1"/><stop offset="1" stop-color="#a0a2a6"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c4c6c8"/><stop offset="0.5" stop-color="#b2b4b7"/><stop offset="1" stop-color="#94969a"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0.2" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#bfc1c4"/><stop offset="0.55" stop-color="#abadb1"/><stop offset="1" stop-color="#909296"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3c3d40"/><stop offset="0.22" stop-color="#a7a9ac"/><stop offset="0.45" stop-color="#f3f4f5"/>
+      <stop offset="0.68" stop-color="#a0a2a5"/><stop offset="1" stop-color="#36373a"/>
+    </linearGradient>
+    <linearGradient id="key" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0" stop-color="#8d8f93"/><stop offset="0.45" stop-color="#d0d2d4"/><stop offset="1" stop-color="#9a9ca0"/>
+    </linearGradient>
+    <radialGradient id="shade" cx="0.36" cy="0.42" r="0.75">
+      <stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.36"/>
+    </radialGradient>
+    <radialGradient id="led" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#38f06a" stop-opacity="0.75"/><stop offset="1" stop-color="#38f06a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fade" cx="186" cy="500" r="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/><stop offset="0.45" stop-color="#fff" stop-opacity="0.8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="ribs" width="7" height="20" patternUnits="userSpaceOnUse">
+      <rect width="7" height="20" fill="#1d1e20" fill-opacity="0"/><rect width="3" height="20" fill="#1d1e20" fill-opacity="0.75"/>
+    </pattern>
+    <pattern id="teeth" width="20" height="7.5" patternUnits="userSpaceOnUse">
+      <rect width="20" height="3.2" fill="#1d1e20" fill-opacity="0.72"/>
+    </pattern>
+    <filter id="soft" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1300" height="1700"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="soft2" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1300" height="1700"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="thin" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1300" height="1700"><feGaussianBlur stdDeviation="1.6"/></filter>
+
+    <path id="outline" d="M263 4 C241 8 233 38 232 78 C222 116 217 160 217 214 L217 322 C217 356 203 376 170 390 L112 417 C89 428 78 444 70 470 L10 640 C1 667 2 706 14 736 C30 776 62 816 104 858 C166 920 246 974 326 1004 C408 1034 480 1022 520 966 C604 848 654 700 654 556 C654 478 643 414 622 356 L574 200 C558 150 530 118 486 94 L388 43 C340 18 292 -1 263 4 Z"/>
+    <path id="left" d="M263 6 C242 10 233 44 234 84 C238 168 262 262 296 352 C306 380 312 402 316 424 C320 440 330 446 346 444 L376 440 C381 414 392 402 414 399 L512 376 L500 318 L462 316 L420 156 L444 152 L388 45 C340 20 292 1 263 6 Z"/>
+    <path id="right" d="M394 47 L486 94 C530 118 556 148 572 200 L620 354 L518 375 L506 318 L522 312 L470 158 L450 150 Z"/>
+    <path id="thumb" d="M222 414 C234 412 241 418 244 430 L314 690 C317 704 315 714 308 726 L246 862 C238 880 222 886 204 878 C146 848 92 800 58 742 C44 718 41 694 48 668 L98 500 C103 482 112 472 128 463 Z"/>
+    <clipPath id="cBody"><use xlink:href="#outline"/></clipPath>
+    <clipPath id="cThumb"><use xlink:href="#thumb"/></clipPath>
+    <clipPath id="cLeft"><use xlink:href="#left"/></clipPath>
+    <mask id="mFade"><rect width="656" height="1024" fill="url(#fade)"/></mask>
+  </defs>
+
+  <use xlink:href="#outline" fill="url(#body)"/>
+  <g clip-path="url(#cBody)">
+    <!-- inner wall behind the left button -->
+    <path d="M232 60 C214 140 210 260 214 330 C214 360 200 380 168 392 L250 350 L300 352 C262 262 238 168 234 60 Z" fill="#8a8c90"/>
+    <path d="M226 90 C216 170 214 250 218 320" fill="none" stroke="#54565a" stroke-width="16" filter="url(#soft2)" opacity="0.7"/>
+    <!-- wing with the side buttons -->
+    <path d="M170 390 L112 417 C89 428 78 444 70 470 L10 640 C1 667 2 706 14 736 C30 776 62 816 104 858 C140 892 190 930 250 966 C306 900 340 800 342 690 L300 440 L282 346 C262 326 236 336 214 366 C204 378 190 384 170 390 Z" fill="url(#wing)"/>
+    <path d="M345 660 C346 800 300 910 240 980" fill="none" stroke="#3f4145" stroke-width="40" filter="url(#soft)" opacity="0.38"/>
+    <path d="M420 690 C470 640 620 560 660 380 L700 1040 L300 1040 C400 960 430 820 420 690 Z" fill="#2f3135" opacity="0.30" filter="url(#soft)"/>
+    <path d="M400 420 C500 390 560 420 590 520 C560 640 480 690 440 660 Z" fill="#fff" opacity="0.20" filter="url(#soft)"/>
+    <use xlink:href="#outline" fill="url(#shade)"/>
+  </g>
+
+  <!-- main buttons -->
+  <use xlink:href="#left" fill="url(#deck)"/>
+  <use xlink:href="#right" fill="url(#deck2)"/>
+  <g clip-path="url(#cLeft)">
+    <path d="M236 40 C240 168 270 280 318 430" fill="none" stroke="#fff" stroke-width="22" opacity="0.55" filter="url(#soft2)"/>
+    <path d="M316 440 L520 372" stroke="#7a7c80" stroke-width="26" opacity="0.35" filter="url(#soft)"/>
+  </g>
+  <path d="M263 6 C292 1 340 20 388 45 L486 94 C530 118 556 148 572 200" fill="none" stroke="#fff" stroke-width="7" opacity="0.6" filter="url(#thin)" clip-path="url(#cBody)"/>
+  <g fill="none" stroke="#2b2c2f" stroke-linecap="round">
+    <path d="M390 45 L446 152 M506 318 L516 376" stroke-width="3.4"/>
+    <path d="M620 355 L414 400 C392 404 383 416 380 440" stroke-width="3.6"/>
+    <path d="M234 84 C238 168 262 262 296 352 C306 380 312 402 316 424" stroke-width="2.6" opacity="0.65"/>
+  </g>
+  <path d="M621 359 L416 404 C397 408 388 418 385 440" fill="none" stroke="#fff" stroke-width="1.6" opacity="0.45"/>
+
+  <!-- scroll wheel -->
+  <path d="M424 152 L464 150 C471 150 476 156 478 163 L521 306 C523 314 519 319 511 319 L486 318 C470 318 458 310 452 296 L420 168 C417 158 418 152 424 152 Z" fill="#17181a"/>
+  <g transform="translate(470 241) rotate(-9)">
+    <rect x="-37" y="-72" width="74" height="144" rx="34" ry="62" fill="url(#steel)"/>
+    <rect x="-37" y="-72" width="74" height="144" rx="34" ry="62" fill="url(#teeth)"/>
+    <rect x="-7" y="-73" width="15" height="146" rx="7" fill="url(#steel)"/>
+    <rect x="-37" y="-72" width="74" height="144" rx="34" ry="62" fill="none" stroke="#111" stroke-width="2.5"/>
+    <ellipse cx="0" cy="-66" rx="34" ry="16" fill="#000" opacity="0.45" filter="url(#soft2)"/>
+    <ellipse cx="0" cy="68" rx="34" ry="14" fill="#000" opacity="0.5" filter="url(#soft2)"/>
+  </g>
+
+  <!-- wheel mode button and LED -->
+  <g transform="translate(531 437) rotate(-7)">
+    <rect x="-19" y="-37" width="38" height="74" rx="11" fill="#25262a"/>
+    <rect x="-15" y="-33" width="31" height="66" rx="9" fill="url(#key)"/>
+  </g>
+  <circle cx="547" cy="506" r="25" fill="url(#led)"/>
+  <rect x="542" y="497" width="10" height="19" rx="5" fill="#2fe862" transform="rotate(-9 547 506)"/>
+
+  <!-- thumb wheel -->
+  <path d="M311 458 C311 446 319 441 330 441 L366 438 C377 438 383 444 386 455 L427 622 C434 660 420 690 392 692 C368 694 352 676 346 650 Z" fill="#2a2b2e"/>
+  <path d="M345 620 L420 603 C432 650 420 686 392 688 C368 690 352 666 345 620 Z" fill="url(#key)" opacity="0.65"/>
+  <g transform="translate(362 530) rotate(-12.5)">
+    <rect x="-37" y="-84" width="74" height="75" rx="6" fill="url(#steel)"/><rect x="-37" y="-84" width="74" height="75" rx="6" fill="url(#ribs)"/>
+    <rect x="-38" y="-7" width="76" height="13" rx="4" fill="url(#steel)"/>
+    <rect x="-37" y="8" width="74" height="75" rx="6" fill="url(#steel)"/><rect x="-37" y="8" width="74" height="75" rx="6" fill="url(#ribs)"/>
+    <rect x="-39" y="-90" width="78" height="26" fill="#000" opacity="0.4" filter="url(#soft2)"/>
+    <rect x="-39" y="66" width="78" height="26" fill="#000" opacity="0.45" filter="url(#soft2)"/>
+  </g>
+
+  <!-- side buttons -->
+  <g stroke="#2b2c30" stroke-width="3.6" fill="url(#key)">
+    <path d="M250 366 C254 352 270 351 275 365 L287 428 C289 444 277 453 267 442 C253 424 246 392 250 366 Z"/>
+    <path d="M274 474 C277 460 292 459 297 472 L311 544 C312 552 307 556 300 555 L292 554 C286 553 283 549 281 543 C274 520 271 496 274 474 Z"/>
+    <path d="M293 566 C294 561 298 559 303 560 L312 561 C317 562 320 566 321 571 L335 634 C338 654 324 663 314 650 C301 630 292 598 293 566 Z"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="2.4" opacity="0.55" stroke-linecap="round">
+    <path d="M257 370 C254 392 258 412 266 430"/><path d="M280 480 C278 500 282 522 287 540"/><path d="M299 572 C300 598 306 622 315 640"/>
+  </g>
+
+  <!-- haptic panel -->
+  <use xlink:href="#thumb" fill="url(#panel)"/>
+  <g clip-path="url(#cThumb)">
+    <g mask="url(#mFade)" fill="none">
+      <g stroke="#7a7c80" stroke-width="6" opacity="0.6" filter="url(#thin)"><ellipse cx="202" cy="508" rx="50" ry="46"/><ellipse cx="200" cy="515" rx="70" ry="64"/><ellipse cx="198" cy="523" rx="90" ry="82"/><ellipse cx="197" cy="533" rx="110" ry="101"/><ellipse cx="196" cy="546" rx="130" ry="120"/><ellipse cx="194" cy="559" rx="150" ry="138"/><ellipse cx="192" cy="575" rx="170" ry="156"/><ellipse cx="191" cy="593" rx="190" ry="175"/><ellipse cx="190" cy="612" rx="210" ry="194"/></g>
+      <g stroke="#e9eaeb" stroke-width="4" opacity="0.55" filter="url(#thin)" transform="translate(0 6)"><ellipse cx="202" cy="508" rx="50" ry="46"/><ellipse cx="200" cy="515" rx="70" ry="64"/><ellipse cx="198" cy="523" rx="90" ry="82"/><ellipse cx="197" cy="533" rx="110" ry="101"/><ellipse cx="196" cy="546" rx="130" ry="120"/><ellipse cx="194" cy="559" rx="150" ry="138"/><ellipse cx="192" cy="575" rx="170" ry="156"/><ellipse cx="191" cy="593" rx="190" ry="175"/><ellipse cx="190" cy="612" rx="210" ry="194"/></g>
+    </g>
+    <path d="M40 700 C80 800 150 870 230 890" stroke="#2c2e31" stroke-width="40" fill="none" opacity="0.4" filter="url(#soft)"/>
+  </g>
+  <use xlink:href="#thumb" fill="none" stroke="#2b2c30" stroke-width="4.5"/>
+  <path d="M218 423 C230 421 235 426 238 436 L307 692" fill="none" stroke="#fff" stroke-width="2" opacity="0.4"/>
+  <g fill="#4c4e52">
+    <circle cx="203" cy="486" r="4.6"/><circle cx="215" cy="491" r="4.6"/><circle cx="220" cy="503" r="4.6"/><circle cx="215" cy="515" r="4.6"/>
+    <circle cx="203" cy="520" r="4.6"/><circle cx="191" cy="515" r="4.6"/><circle cx="186" cy="503" r="4.6"/><circle cx="191" cy="491" r="4.6"/>
+  </g>
+</svg>

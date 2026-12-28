@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=MXMouse
+Comment=Start MXMouse in the tray
+Exec=mxmouse --hidden
+Icon=mxmouse
+Terminal=false
+X-GNOME-Autostart-enabled=true

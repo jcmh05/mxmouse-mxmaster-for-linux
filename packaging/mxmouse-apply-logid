@@ -1,0 +1,32 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -ne 1 ]; then
+  echo "Usage: mxmouse-apply-logid /path/to/logid.cfg" >&2
+  exit 64
+fi
+
+SOURCE_FILE="$1"
+
+if [ ! -r "$SOURCE_FILE" ]; then
+  echo "Config file is not readable: $SOURCE_FILE" >&2
+  exit 66
+fi
+
+if ! command -v logid >/dev/null 2>&1; then
+  echo "logid is not installed. Install the logiops package first." >&2
+  exit 69
+fi
+
+if [ -f /etc/logid.cfg ]; then
+  cp -a /etc/logid.cfg "/etc/logid.cfg.mxmouse-backup.$(date +%Y%m%d%H%M%S)"
+fi
+
+install -m 0644 "$SOURCE_FILE" /etc/logid.cfg
+
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl enable logid.service >/dev/null 2>&1 || true
+  systemctl restart logid.service
+else
+  service logid restart
+fi

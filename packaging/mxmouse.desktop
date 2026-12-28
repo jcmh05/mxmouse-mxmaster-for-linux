@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=MXMouse
+Comment=Configure Logitech MX Master mice
+Comment[es]=Configura los ratones Logitech MX Master
+Comment[fr]=Configurer les souris Logitech MX Master
+Comment[de]=Logitech MX Master Mäuse einrichten
+Comment[it]=Configura i mouse Logitech MX Master
+Comment[pt]=Configurar os ratos Logitech MX Master
+Exec=mxmouse
+Icon=mxmouse
+Terminal=false
+Categories=Settings;HardwareSettings;
+StartupNotify=true
