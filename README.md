@@ -17,15 +17,6 @@ Lightweight, open-source alternative to Logi Options+ for Logitech MX Master mic
 - [Credits](#credits)
 - [License](#license)
 
-## Supported mice
-
-| Mouse | Status |
-| --- | --- |
-| MX Master 4 | Tested over Bluetooth on Windows 11 |
-| MX Master 3 / 3S | Supported, tested only with a simulated mouse |
-
-Bluetooth, Logi Bolt and Unifying connections are supported. The receivers have not been tested on real hardware yet, so [reports](https://github.com/jcmh05/mxmouse-mxmaster-for-linux/issues) are welcome.
-
 ## Features
 
 - Remap every button: shortcuts, media, windows, custom keys, commands, apps, files and websites.
